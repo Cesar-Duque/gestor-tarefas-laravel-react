@@ -74,7 +74,7 @@ class AuthService {
   /* Busca dados do usuário logado (usado após refresh F5). */
   async me() {
     const response = await apiClient.get('/user');
-    const user = response.data;
+    const user = response.data.data; // UserResource devolve o usuário dentro de "data"
     this.setAuthUser(user);
     return user;
   }

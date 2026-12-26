@@ -1,85 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Gestor de Tarefas
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicação para organizar tarefas por categoria, prioridade e vencimento. A API é feita em Laravel, e a interface, em React.
 
-## About Laravel
+![Lista de tarefas com status, prioridade, vencimento e categorias](docs/tela.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## O que dá para fazer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Criar conta, entrar e sair. Cada pessoa vê só as próprias tarefas.
+- Criar, editar, concluir e excluir tarefas.
+- Filtrar por status, prioridade e categoria, ordenar e navegar por páginas.
+- Ver quais tarefas estão atrasadas.
+- Criar, editar e excluir categorias.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+A API também aceita subtarefas, mas elas ainda não aparecem na interface.
 
-## Learning Laravel
+## Tecnologias
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **API:** PHP 8, Laravel 8, Sanctum e MySQL
+- **Interface:** React 19, React Router, React Bootstrap e Axios
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Como rodar
 
-## Laravel Sponsors
+Você precisa de PHP 8.0 ou mais novo, Composer, Node.js e MySQL.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 1. API
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-## Rodar em outra máquina
-
-# 1) Clonar repositório
+```bash
 git clone https://github.com/Cesar-Duque/gestor-tarefas-laravel-react.git
 cd gestor-tarefas-laravel-react
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-# 2) Configurar backend Laravel
-composer install                # instala vendor
-cp .env.example .env            # cria .env (edite DB_DATABASE=laravel_tasks etc)
-php artisan key:generate        # gera APP_KEY
-php artisan migrate             # cria tabelas no MySQL
+Crie um banco vazio no MySQL e preencha `DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD` no `.env`. Depois:
 
-# 3) Configurar frontend React
+```bash
+php artisan migrate
+php artisan serve
+```
+
+A API fica em `http://localhost:8000/api`.
+
+### 2. Interface
+
+Em outro terminal, a partir da pasta do projeto:
+
+```bash
 cd client
-npm install                     # instala node_modules
-npm start                       # sobe em http://localhost:3000
+npm install
+npm start
+```
 
-# 4) Rodar backend em outro terminal
-cd ..
-php artisan serve               # sobe em http://localhost:8000
+Abra `http://localhost:3000` e crie uma conta. Para usar outro endereço de API, defina `REACT_APP_API_URL` antes de `npm start`. A API só aceita chamadas de `http://localhost:3000`; para mudar isso, edite `config/cors.php`.
+
+## Rotas da API
+
+Fora o cadastro e o login, todas pedem o cabeçalho `Authorization: Bearer <token>`.
+
+| Método | Rota | O que faz |
+|---|---|---|
+| POST | `/api/register` | Cria a conta e devolve o token |
+| POST | `/api/login` | Entra e devolve o token |
+| GET | `/api/user` | Mostra o usuário atual |
+| POST | `/api/logout` | Invalida o token atual |
+| GET, POST | `/api/categories` | Lista ou cria categorias |
+| GET, PUT, DELETE | `/api/categories/{id}` | Mostra, edita ou exclui uma categoria |
+| GET, POST | `/api/tasks` | Lista ou cria tarefas |
+| GET, PUT, DELETE | `/api/tasks/{id}` | Mostra, edita ou exclui uma tarefa |
+| PATCH | `/api/tasks/{id}/toggle` | Conclui ou reabre uma tarefa |
+| POST | `/api/tasks/{id}/subtasks` | Cria uma subtarefa |
+| PATCH | `/api/subtasks/{id}/toggle` | Conclui ou reabre uma subtarefa |
+| DELETE | `/api/subtasks/{id}` | Exclui uma subtarefa |
+
+A lista de tarefas aceita `status`, `prioridade`, `category_id`, `sort`, `dir`, `per_page` e `page`.
+
+## Organização
+
+- `app/Http/Controllers`: recebe a requisição e devolve a resposta.
+- `app/Http/Requests`: valida os dados.
+- `app/Services`: regras de tarefas, categorias e login.
+- `app/Http/Resources`: formato das respostas.
+- `client/src`: páginas, componentes e serviços da interface.
